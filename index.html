@@ -1116,6 +1116,33 @@
   }
 
 }
+
+/* Setas de abertura em todos os projetos */
+@media (max-width:920px){
+
+  .accordion-button{
+    grid-template-columns:minmax(0, 1fr) 28px;
+    column-gap:12px;
+  }
+
+  .compact-name{
+    grid-column:1;
+    grid-row:1;
+  }
+
+  .compact-info{
+    grid-column:1;
+    grid-row:2;
+  }
+
+  .accordion-arrow{
+    display:flex;
+    grid-column:2;
+    grid-row:1 / 3;
+    align-self:center;
+  }
+
+}
   </style>
 </head>
 <body>
