@@ -1,3 +1,4 @@
+
 media:
   - name: natureza
     label: Imagens de NATUREZA
@@ -62,7 +63,7 @@ content:
         label: Link de incorporação do formulário de cadastro
         type: string
 
-      - name: midia
+  - name: midia
     label: Mídia — Clipping
     type: file
     path: _data/midia.json
