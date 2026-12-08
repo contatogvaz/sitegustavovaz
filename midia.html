@@ -1,0 +1,121 @@
+---
+layout: null
+title: Mídia | Gustavo Vaz
+permalink: /midia.html
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arquivo de imprensa de Gustavo Vaz: entrevistas, críticas e reportagens.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mídia | Gustavo Vaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff; --ink:#111; --muted:#686868; --line:rgba(0,0,0,.14); --max:1180px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+    a { color:inherit; }
+    [hidden] { display:none!important; }
+    .site-header { height:72px; padding:0 26px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand,.header-link,.eyebrow,.meta,.footer-link { font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+    .brand,.header-link { text-decoration:none; }
+    .header-link,.eyebrow,.meta,.footer-link { color:var(--muted); }
+    main { width:min(100% - 52px,var(--max)); margin:0 auto; }
+    .intro { padding:clamp(34px,5vw,66px) 0 clamp(32px,5vw,62px); }
+    h1 { margin:0; font:700 clamp(52px,10vw,112px)/.92 Manrope,Inter,sans-serif; letter-spacing:-.075em; }
+    .intro-copy { margin:24px 0 0; font-size:16px; line-height:1.8; color:#333; }
+    .tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .tools label { color:var(--muted); font-size:12px; }
+    .tools select { margin-left:8px; max-width:100%; font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:0; padding:8px 12px; }
+    .count { margin:0; font-size:12px; color:var(--muted); }
+    .entry { display:grid; grid-template-columns:110px minmax(0,1fr); gap:22px; padding:24px 0; border-bottom:1px solid var(--line); align-items:start; }
+    .year { color:var(--muted); font:600 19px/1.4 Manrope,Inter,sans-serif; font-variant-numeric:tabular-nums; }
+    .entry-content { min-width:0; }
+    .meta { margin:0 0 8px; line-height:1.6; letter-spacing:.12em; }
+    .entry h2 { margin:0; font:600 clamp(19px,2.5vw,25px)/1.3 Manrope,Inter,sans-serif; letter-spacing:-.025em; overflow-wrap:anywhere; }
+    .entry h2 a { display:grid; grid-template-columns:minmax(0,1fr) 18px; align-items:baseline; gap:14px; text-decoration:none; }
+    .entry h2 a:hover .headline,.entry h2 a:focus-visible .headline { text-decoration:underline; text-underline-offset:4px; }
+    .external { width:14px; height:14px; stroke:var(--muted); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    .note { color:var(--muted); font-size:12px; line-height:1.6; margin:22px 0 0; }
+    .site-footer { margin-top:54px; padding:22px 0 30px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; }
+    .footer-link { text-underline-offset:5px; }
+    @media(max-width:640px){
+      .site-header { height:64px; padding:0 18px; }
+      main { width:calc(100% - 36px); }
+      .intro { padding-top:36px; }
+      .intro-copy { font-size:15px; margin-top:18px; }
+      .entry { grid-template-columns:1fr; gap:5px; padding:18px 0; }
+      .year { font-size:13px; }
+      .year:empty { display:none; }
+      .entry h2 { font-size:19px; }
+      .site-footer { margin-top:36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">Gustavo Vaz</a>
+    <a class="header-link" href="{{ '/' | relative_url }}">Voltar ao site</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Mídia</h1>
+      <p class="intro-copy">Entrevistas, críticas e reportagens.</p>
+    </section>
+    <div class="tools" id="archive-tools" hidden>
+      <label for="year-filter">Filtrar por ano
+        <select id="year-filter"><option value="all">Todos os anos</option></select>
+      </label>
+      <p class="count" id="archive-count" aria-live="polite"></p>
+    </div>
+    <section id="archive" aria-label="Arquivo de imprensa">
+      {% for item in site.data.midia %}
+        {% assign year = item.year | default: '' %}
+        {% if item.date and item.date != '' %}{% assign year = item.date | date: '%Y' %}{% endif %}
+        <article class="entry" data-year="{{ year | escape }}" data-order="{{ item.legacy_order | escape }}" data-date="{{ item.date | escape }}">
+          <div class="year">{{ year | escape }}</div>
+          <div class="entry-content">
+            <p class="meta">{{ item.vehicle | escape }}{% if item.category and item.category != '' %} · {{ item.category | escape }}{% endif %}{% if item.date and item.date != '' %} · <time datetime="{{ item.date | escape }}">{{ item.date | date: '%d.%m.%Y' }}</time>{% endif %}</p>
+            <h2><a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer"><span class="headline">{{ item.title | escape }}</span><svg class="external" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg></a></h2>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+    <p class="note">Parte do acervo histórico ainda está em revisão de datas.</p>
+    <footer class="site-footer"><a class="footer-link" href="{{ '/' | relative_url }}">Gustavo Vaz</a><a class="footer-link" href="#page-title">Voltar ao topo</a></footer>
+  </main>
+  <script>
+    const archive = document.getElementById('archive');
+    const entries = Array.from(archive.querySelectorAll('.entry'));
+    const select = document.getElementById('year-filter');
+    const count = document.getElementById('archive-count');
+    // Preserve the legacy sequence until its dates are checked. New records are sorted newest first.
+    const isLegacy = entry => Number(entry.dataset.order) > 0;
+    entries.sort((a,b) => {
+      if(isLegacy(a) && isLegacy(b)) return Number(a.dataset.order)-Number(b.dataset.order);
+      if(isLegacy(a)!==isLegacy(b)) return isLegacy(a)?1:-1;
+      return (b.dataset.date || '').localeCompare(a.dataset.date || '');
+    });
+    entries.forEach(entry => archive.append(entry));
+    const years = [...new Set(entries.map(entry => entry.dataset.year).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+    years.forEach(year => select.add(new Option(year,year)));
+    if(entries.some(entry=>!entry.dataset.year)) select.add(new Option('Ano a identificar','unknown'));
+    function filter(){
+      let visible=0;
+      entries.forEach(entry=>{
+        const show=select.value==='all' || (select.value==='unknown' ? !entry.dataset.year : entry.dataset.year===select.value);
+        entry.hidden=!show;
+        if(show) visible++;
+      });
+      count.textContent=visible+(visible===1?' publicação':' publicações');
+    }
+    select.addEventListener('change',filter);
+    document.getElementById('archive-tools').hidden=false;
+    filter();
+  </script>
+</body>
+</html>
