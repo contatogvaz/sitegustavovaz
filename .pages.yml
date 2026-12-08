@@ -62,15 +62,12 @@ content:
         label: Link de incorporação do formulário de cadastro
         type: string
 
-    - name: midia
+      - name: midia
     label: Mídia — Clipping
     type: file
     path: _data/midia.json
     format: json
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{fields.title}"
+    list: true
     fields:
       - name: title
         label: Título da matéria
