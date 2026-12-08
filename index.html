@@ -1143,6 +1143,66 @@
   }
 
 }
+
+/* Menu interno das linguagens — mobile */
+
+.section-mobile-arrow{
+  display:none;
+}
+
+@media (max-width:760px){
+
+  .section{
+    padding-top:8px;
+    padding-bottom:0;
+  }
+
+  #pesquisa{
+    padding-top:28px;
+  }
+
+  .section-grid{
+    gap:0;
+  }
+
+  .section-sidebar,
+  .section-grid > .section-label{
+    position:relative;
+    padding:18px 46px 18px 16px;
+    cursor:pointer;
+  }
+
+  .section-mobile-arrow{
+    display:block;
+    position:absolute;
+    right:18px;
+    top:50%;
+    width:16px;
+    height:16px;
+    transform:translateY(-50%);
+    transition:transform .25s ease;
+    stroke:currentColor;
+    stroke-width:1.8;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .section.is-section-open .section-mobile-arrow{
+    transform:translateY(-50%) rotate(180deg);
+  }
+
+  .section:not(.is-section-open) .section-body{
+    display:none;
+  }
+
+  .section.is-section-open .section-body{
+    display:block;
+    padding-top:18px;
+    padding-bottom:20px;
+  }
+
+}
   </style>
 </head>
 <body>
@@ -2406,6 +2466,100 @@ Na Revista Programa, a montagem foi resumida como “teatro de investigação em
       }
     });
   }
+
+// Menu interno das linguagens — mobile
+
+const sectionMedia = window.matchMedia('(max-width:760px)');
+
+const languageSections = Array.from(
+  document.querySelectorAll(
+    '#pesquisa, #teatro, #audiovisual, #literatura, #sobre, #contato'
+  )
+);
+
+function setLanguageSection(target){
+  languageSections.forEach(section => {
+    const open = section === target;
+    section.classList.toggle('is-section-open', open);
+
+    const heading = section.querySelector('.section-sidebar')
+      || section.querySelector('.section-label');
+
+    heading.setAttribute('aria-expanded', String(open));
+  });
+}
+
+languageSections.forEach(section => {
+  const heading = section.querySelector('.section-sidebar')
+    || section.querySelector('.section-label');
+
+  heading.insertAdjacentHTML('beforeend',
+    '<svg class="section-mobile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  );
+
+  function toggleSection(){
+    if (!sectionMedia.matches) return;
+
+    const isOpen = section.classList.contains('is-section-open');
+    setLanguageSection(isOpen ? null : section);
+
+    if (!isOpen){
+      section.scrollIntoView({block:'start'});
+    }
+  }
+
+  heading.addEventListener('click', toggleSection);
+
+  heading.addEventListener('keydown', event => {
+    if (sectionMedia.matches &&
+        (event.key === 'Enter' || event.key === ' ')){
+      event.preventDefault();
+      toggleSection();
+    }
+  });
+
+  function updateHeading(){
+    if (sectionMedia.matches){
+      heading.setAttribute('role', 'button');
+      heading.setAttribute('tabindex', '0');
+      heading.setAttribute('aria-expanded',
+        String(section.classList.contains('is-section-open')));
+    } else {
+      heading.removeAttribute('role');
+      heading.removeAttribute('tabindex');
+      heading.removeAttribute('aria-expanded');
+    }
+  }
+
+  updateHeading();
+  sectionMedia.addEventListener('change', updateHeading);
+});
+
+mobileMenuLinks.forEach(link => {
+  link.addEventListener('click', event => {
+    if (!sectionMedia.matches) return;
+
+    const target = languageSections.find(
+      section => '#' + section.id === link.getAttribute('href')
+    );
+
+    if (target){
+      event.preventDefault();
+      setLanguageSection(target);
+      target.scrollIntoView({block:'start'});
+    }
+  });
+});
+
+if (sectionMedia.matches){
+  const initialSection = languageSections.find(
+    section => '#' + section.id === window.location.hash
+  );
+
+  if (initialSection){
+    setLanguageSection(initialSection);
+  }
+}
 </script>
 
 </body>
